@@ -483,6 +483,18 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     var input = String(value == null ? '' : value).trim();
     if (!input) { lastCommand = null; return false; }
     if (input === lastCommand) return false;
+    var combined = /^cargarJardin:(cerdito[123]):(\d+)$/.exec(input);
+    if (combined) {
+      var target = Number(combined[2]);
+      if (!Number.isSafeInteger(target) || target > 100000) {
+        lastError = 'Nivel inicial no válido'; return false;
+      }
+      avatarPending = combined[1];
+      initialLevelPending = target;
+      lastCommand = input;
+      lastError = '';
+      return true;
+    }
     if (/^cargarAvatar:cerdito[123]$/.test(input)) {
       avatarPending = input.split(':')[1]; lastCommand = input; return true;
     }
