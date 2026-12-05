@@ -555,12 +555,12 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
     if (avatarPending && window.piggyGardenStarted) {
       var vm = getVM();
       var stage = vm && vm.runtime.getTargetForStage();
-      var variable = stage && Object.values(stage.variables).find(function(v){return v.name === 'AvatarElegido';});
+      var variable = stage && Object.values(stage.variables).find(function(v){return v.name === 'avatarElegido';});
       if (variable) {
         variable.value = avatarPending;
-        vm.runtime.startHats('event_whenbroadcastreceived', {BROADCAST_OPTION:'Cambiar_avatar'});
+        vm.runtime.startHats('event_whenbroadcastreceived', {BROADCAST_OPTION:'cambiarAvatar'});
         avatarPending = null;
-      } else lastError = 'No se encuentra AvatarElegido';
+      } else lastError = 'No se encuentra avatarElegido';
     }
     process();
   }, 200);
